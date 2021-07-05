@@ -1,4 +1,4 @@
-BusyLight's two Windows services require a free [restdb.io](https://restdb.io) database with collection named "Activities":
+BusyLight's two Windows services require a free [restdb.io](https://restdb.io) database with a collection named "Activities":
 
 * Collection Name: Activities
   * Fields:
