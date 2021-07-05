@@ -1,6 +1,12 @@
-You can use [Tasker](https://play.google.com/store/apps/details?id=net.dinglisch.android.taskerm) to automatically include Android calls in your BusyLight. Root is not required.
+BusyLight can react to work on your mobile device. The trick is to teach the device to automatically detect your "BusyLight should illuminate" scenario and perform the appropriate REST PUT operation outlined below.
 
-Create a profile which triggers when you're on a call, and then create a task that will every few seconds mimic the REST PUT made by [ActivityLogger](https://github.com/lancehilliard/BusyLight/blob/main/BusyLight.Core/ActivityLogger.cs).
+# iOS
+Have you scripted an iOS automation similar to the Android solution that's outlined below? Did you do it with an app that is available in the App Store? Let us know!
+
+# Android
+You can use [Tasker](https://play.google.com/store/apps/details?id=net.dinglisch.android.taskerm) to automatically signal Android work with your BusyLight.
+
+Here's an example profile which triggers when you're on a call, with a task that will every few seconds mimic the REST PUT made by [ActivityLogger](https://github.com/lancehilliard/BusyLight/blob/main/BusyLight.Core/ActivityLogger.cs), until the call is finished. Root is not required.
 
 ## Profile
 Create one or more profiles which trigger when you like. Here's one that triggers when three States combine:
