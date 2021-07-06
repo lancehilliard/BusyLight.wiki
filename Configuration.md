@@ -28,6 +28,6 @@ Next to `BusyLight.LightSubscriber`'s `App.config` file, create a file named `Ap
   * can be hex code (e.g. `#FF0000`) or color name (e.g. `red`)
 * `AssumeMaxSeconds`: the duration for which to keep the light illuminated after the most recent activity
   * recommended: 12
-    * setting this to roughly (roughly (`PublishIntervalSeconds` x 2)+2) leaves room for the occasional send failure
+    * setting this to roughly (`PublishIntervalSeconds` x 2)+2) leaves room for the occasional send failure
 
 Throughout this entire repository: Please share any documentation improvement opportunities you see.
