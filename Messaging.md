@@ -11,3 +11,5 @@ You can get a free AMPQ instance from [cloudamqp.com](https://cloudamqp.com):
   * observe its AMPQ URL
     * sample:
       * amqps://leuwnjrc:7r5MKuk2_IYsDLDQgUi8ZeVHOopflLPe<span></span>@canary.rmq.cloudamqp.com/leuwnjrc
+
+Throughout this entire repository: Please share any documentation improvement opportunities you see.
