@@ -46,4 +46,8 @@ Register this service on the computer that the BlinkStick is plugged into.
 12. Run the service
     * Right-click on the service and choose `Start`
 
+# Test
+
+If you open the Voice Recorder app, nothing should happen. But, once you begin to record, the BusyLight should immediately illuminate. When you stop recording, the light should disengage within approximately 10 seconds (assuming recommended [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration) values).
+
 Throughout this entire repository: Please share any documentation improvement opportunities you see.
