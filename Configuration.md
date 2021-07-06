@@ -12,7 +12,8 @@ Next to `BusyLight.ActivityPublisher`'s `App.config` file, create a file named `
 ```
 * `MessageQueueUrl`: the [AMPQ URL](https://github.com/lancehilliard/BusyLight/wiki/Activities) used for inter-service communication.
 * `PublishIntervalSeconds`: the interval at which activity will be published
-  * recommended: 5 - this should be several seconds fewer than `BusyLight.LightSubscriber`'s `AssumeMaxSeconds`
+  * recommended: 5
+    * setting this to roughly ((`AssumeMaxSeconds` / 2)-1) leaves room for the occasional receive failure
 ## BusyLight.LightSubscriber
 Next to `BusyLight.LightSubscriber`'s `App.config` file, create a file named `App.override.config`, with content like the following:
 ```
@@ -26,6 +27,7 @@ Next to `BusyLight.LightSubscriber`'s `App.config` file, create a file named `Ap
 * `ActiveColor`: the color of light to show when you're busy
   * can be hex code (e.g. `#FF0000`) or color name (e.g. `red`)
 * `AssumeMaxSeconds`: the duration for which to keep the light illuminated after the most recent activity
-  * recommended: 10 - this should be several seconds more than `BusyLight.ActivityPublisher`'s `PublishIntervalSeconds`
+  * recommended: 12
+    * setting this to roughly (roughly (`PublishIntervalSeconds` x 2)+2) leaves room for the occasional send failure
 
 Throughout this entire repository: Please share any documentation improvement opportunities you see.
