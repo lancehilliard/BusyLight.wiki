@@ -11,5 +11,6 @@ You can get a free AMQP instance from [cloudamqp.com](https://cloudamqp.com):
   * observe its AMQP URL
     * sample:
       * amqps://leuwnjrc:7r5MKuk2_IYsDLDQgUi8ZeVHOopflLPe<span></span>@canary.rmq.cloudamqp.com/leuwnjrc
+    * this is the `MessageQueueUrl` you'll want to specify in the [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration) of both services
 
 Throughout this entire repository: Please share any documentation improvement opportunities you see.
