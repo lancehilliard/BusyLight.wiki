@@ -1,6 +1,6 @@
 Both services require some configuration. The default configuration is not usable, so:
 
-Perform these steps in your local repository before running the services locally.
+Perform these steps in your local repository before [running the services locally](https://github.com/lancehilliard/BusyLight/wiki/Running-the-Software).
 
 ## BusyLight.ActivityPublisher
 Next to `BusyLight.ActivityPublisher`'s `App.config` file, create a file named `App.override.config`, with content like the following:
