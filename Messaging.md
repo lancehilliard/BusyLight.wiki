@@ -1,6 +1,6 @@
-BusyLight's two Windows services use [AMPQ messaging](https://www.cloudamqp.com/blog/what-is-amqp-and-why-is-it-used-in-rabbitmq.html) to inter-communicate. In the [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration) of both services, you must provide the AMPQ URL of the message queue instance they will use.
+BusyLight's two Windows services use [AMQP messaging](https://www.cloudamqp.com/blog/what-is-amqp-and-why-is-it-used-in-rabbitmq.html) to inter-communicate. In the [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration) of both services, you must provide the AMQP URL of the message queue instance they will use.
 
-You can get a free AMPQ instance from [cloudamqp.com](https://cloudamqp.com):
+You can get a free AMQP instance from [cloudamqp.com](https://cloudamqp.com):
 
 * browse to [cloudamqp.com](https://cloudamqp.com) and create a free account
 * once you're signed in, create a new message queue `Instance`
@@ -8,7 +8,7 @@ You can get a free AMPQ instance from [cloudamqp.com](https://cloudamqp.com):
   * Free Plan: BusyLight's needs are simple
   * Any Region: select whichever you like
 * view the Details of the created instance
-  * observe its AMPQ URL
+  * observe its AMQP URL
     * sample:
       * amqps://leuwnjrc:7r5MKuk2_IYsDLDQgUi8ZeVHOopflLPe<span></span>@canary.rmq.cloudamqp.com/leuwnjrc
 
