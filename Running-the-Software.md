@@ -19,6 +19,10 @@ Follow these steps to build and run the software locally.
 # Register BusyLight.ActivityPublisher
 Register this service on any computer(s) whose work should light up your BusyLight.
 
+This service requires Windows 10 1903 or greater. Before proceeding:
+  * [Check which version of Windows 10 you're running.](https://support.microsoft.com/en-us/windows/which-version-of-windows-operating-system-am-i-running-628bec99-476a-2c13-5296-9dd081cdd808#:~:text=Find%20operating%20system%20info%20in%20Windows%2010&text=Select%20the%20Start%20button%20%3E%20Settings%20%3E%20System%20%3E%20About%20.&text=Under%20Device%20specifications%20%3E%20System%20type,Windows%20your%20device%20is%20running.)
+  * Compare your version to the [Windows 10 version history](https://en.wikipedia.org/wiki/Windows_10_version_history) to verify that your version is "1903 or greater".
+
 8. Register the service executable as a Windows Service
     * [PowerShell 7's `New-Service` cmdlet makes it easy](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-service?view=powershell-7.1)
         * **-Name** BusyLight.ActivityPublisher
