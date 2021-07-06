@@ -42,4 +42,4 @@ Register this service on the computer that the BlinkStick is plugged into.
 12. Run the service
     * Right-click on the service and choose `Start`
 
-Throughout this entire site: Please share any documentation improvement opportunities you see.
+Throughout this entire repository: Please share any documentation improvement opportunities you see.
