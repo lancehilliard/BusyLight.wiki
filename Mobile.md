@@ -43,5 +43,3 @@ Two details to note:
       * `{"vhost":"leuwnjrc","name":"amq.default","properties":{"delivery_mode":2,"type":"microphone","headers":{}},"routing_key":"BusyLight","delivery_mode":"2","payload":"%now","payload_encoding":"string"}`
 
 ![Tasker Task - HTTP Request Details](https://user-images.githubusercontent.com/278006/124673613-ca86a780-de7e-11eb-96c8-9746d76afa0b.png)
-
-Throughout this entire repository: Please share any documentation improvement opportunities you see.
