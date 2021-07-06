@@ -28,4 +28,4 @@ Next to `BusyLight.LightSubscriber`'s `App.config` file, create a file named `Ap
 * `AssumeMaxSeconds`: the duration for which to keep the light illuminated after the most recent activity
   * recommended: 10 - this should be several seconds more than `BusyLight.ActivityPublisher`'s `PublishIntervalSeconds`
 
-Throughout this entire site: Please share any documentation improvement opportunities you see.
+Throughout this entire repository: Please share any documentation improvement opportunities you see.
