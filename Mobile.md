@@ -40,3 +40,5 @@ Note the `%now` usage. Two other details to note:
   * [screenshot](https://user-images.githubusercontent.com/278006/124447830-61e8df00-dd47-11eb-9a71-db6a7def218c.png)
 
 ![Tasker Task - HTTP Request Details](https://user-images.githubusercontent.com/278006/124443559-64493a00-dd43-11eb-87ac-22c4e7a2a850.png)
+
+Throughout this entire repository: Please share any documentation improvement opportunities you see.
