@@ -1,4 +1,4 @@
-BusyLight's two Windows services use [AMQP messaging](https://www.cloudamqp.com/blog/what-is-amqp-and-why-is-it-used-in-rabbitmq.html) to inter-communicate. In the [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration) of both services, you must provide the AMQP URL of the message queue instance they will use.
+BusyLight's two Windows services use [AMQP messaging](https://www.cloudamqp.com/blog/what-is-amqp-and-why-is-it-used-in-rabbitmq.html) to inter-communicate. In the [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration) of both services, you must provide the AMQP URL of the message queue instance they will share.
 
 You can get a free AMQP instance from [cloudamqp.com](https://cloudamqp.com):
 
