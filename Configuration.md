@@ -1,34 +1,29 @@
-Both services require some configuration.
+Both services require some configuration. The default configuration is not usable, so:
 
-## BusyLight.ActivityLoggingService
-Create an `App.override.config`, like so, next to `BusyLight.ActivityLoggingService`'s `App.config` file:
+Perform these steps before running the services.
+
+## BusyLight.ActivityPublisher
+Next to `BusyLight.ActivityPublisher`'s `App.config` file, create a file named `App.override.config`, with content like the following:
 ```
 <appSettings>
-  <add key="RestDatabaseApiKey" value="..."/>
-  <add key="RestBaseUrl" value="..."/>
-  <add key="MicrophoneActivityRecordId" value="..."/>
+  <add key="MessageQueueUrl" value="..."/>
+  <add key="PublishIntervalSeconds" value="5" />
 </appSettings>
 ```
-* `RestDatabaseApiKey`: as shown on [the "API keys" tab of your database's settings](https://user-images.githubusercontent.com/278006/124447830-61e8df00-dd47-11eb-9a71-db6a7def218c.png)
-* `RestBaseUrl`: `https://xyz.restdb.io/rest`, where xyz is the name of your [restdb.io](https://restdb.io) database
-* `MicrophoneActivityRecordId`: the [restdb.io](https://restdb.io) ID of the "microphone" record in your [Activities](https://github.com/lancehilliard/BusyLight/wiki/Activities) collection
-  * when you're viewing that specific [restdb.io](https://restdb.io) record in your browser, find the record ID value at the end of the URL in your address bar
-  * [screenshot](https://user-images.githubusercontent.com/278006/124446876-737db700-dd46-11eb-82ff-8cdabcb82421.png)
-
-## BusyLight.LightService
-Create an `App.override.config`, like so, next to `BusyLight.LightService`'s `App.config` file:
+* `MessageQueueUrl`: the [AMPQ URL](https://github.com/lancehilliard/BusyLight/wiki/Activities) used for inter-service communication.
+* `PublishIntervalSeconds`: the interval at which activity will be published
+  * recommended: 5 - this should be several seconds fewer than `BusyLight.LightSubscriber`'s `AssumeMaxSeconds`
+## BusyLight.LightSubscriber
+Next to `BusyLight.LightSubscriber`'s `App.config` file, create a file named `App.override.config`, with content like the following:
 ```
 <appSettings>
-  <add key="RestDatabaseApiKey" value="..."/>
-  <add key="RestBaseUrl" value="..."/>
-  <add key="MicrophoneActivityRecordId" value="..."/>
-  <add key="MicrophoneActiveColor" value="..."/>
+  <add key="MessageQueueUrl" value="..."/>
+  <add key="ActiveColor" value="red"/>
+  <add key="AssumeMaxSeconds" value="10" />
 </appSettings>
 ```
-* `RestDatabaseApiKey`: same as `BusyLight.ActivityLoggingService`'s
-* `RestBaseUrl`: same as `BusyLight.ActivityLoggingService`'s
-* `MicrophoneActivityRecordId`: same as `BusyLight.ActivityLoggingService`'s
-* `MicrophoneActiveColor`: preferred illumination color
+* `MessageQueueUrl`: the [AMPQ URL](https://github.com/lancehilliard/BusyLight/wiki/Activities) used for inter-service communication.
+* `ActiveColor`: the color of light to show when you're busy
   * can be hex code (e.g. `#FF0000`) or color name (e.g. `red`)
-
-
+* `AssumeMaxSeconds`: the duration for which to keep the light illuminated after the most recent activity
+  * recommended: 10 - this should be several seconds more than `BusyLight.ActivityPublisher`'s `PublishIntervalSeconds`
