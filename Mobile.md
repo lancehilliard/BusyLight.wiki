@@ -14,7 +14,7 @@ Create a profiles which trigger when you like. Here's one that triggers when thr
 * the home wifi is connected
 * the battery level is within a set threshold
 
-![Tasker Profile](https://user-images.githubusercontent.com/278006/124673300-3a486280-de7e-11eb-90d9-d01cd4dd6a7b.png)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;![Tasker Profile - Overview](https://user-images.githubusercontent.com/278006/124713356-0d1fa280-dec6-11eb-8b13-d5e6ca9bb42e.png)
 
 ## Task
 This task publishes an activity message every 3 seconds until the calling profile is no longer active.
@@ -22,15 +22,9 @@ This task publishes an activity message every 3 seconds until the calling profil
 ### Overview
 Note the `Goto` action at the end - the task repeats all of its actions until you end your call.
 
-![Tasker Task - Overview](https://user-images.githubusercontent.com/278006/124673429-6fed4b80-de7e-11eb-810c-4ac7907d4daa.png)
-
-### Details: Run Shell
-This action stores the number of seconds since 1/1/1970 into the `%now` variable. This is the message payload expected by [Messaging](https://github.com/lancehilliard/BusyLight/wiki/Messaging).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;![Tasker Task - Overview](https://user-images.githubusercontent.com/278006/124713162-cf227e80-dec5-11eb-8d0d-5f0082a9b971.png)
 
 ### Details: HTTP Request
-This action publishes `%now` - the moment of activity.
-
-Two details to note:
 
 * `URL` takes the format (no line break):
   * `https://<username>:<password>@<host>/api/exchanges/<vhost>/amq.default/publish`
@@ -38,8 +32,8 @@ Two details to note:
     * adapting the sample AMQP URL from [Messaging](https://github.com/lancehilliard/BusyLight/wiki/Messaging), our Tasker task's `URL` would look like:
       * `https://leuwnjrc:7r5MKuk2_IYsDLDQgUi8ZeVHOopflLPe@canary.rmq.cloudamqp.com/api/exchanges/leuwnjrc/amq.default/publish`
 * `Body` takes the format (no line break):
-  * `{"vhost":"<vhost>","name":"amq.default","properties":{"delivery_mode":2,"type":"microphone","headers":{}},"routing_key":"BusyLight","delivery_mode":"2","payload":"%now","payload_encoding":"string"}`
+  * `{"vhost":"<vhost>","name":"amq.default","properties":{"delivery_mode":2,"type":"microphone","headers":{}},"routing_key":"BusyLight","delivery_mode":"2","payload":"","payload_encoding":"string"}`
     * adapting the sample, our Tasker task's `Body` would look like:
-      * `{"vhost":"leuwnjrc","name":"amq.default","properties":{"delivery_mode":2,"type":"microphone","headers":{}},"routing_key":"BusyLight","delivery_mode":"2","payload":"%now","payload_encoding":"string"}`
+      * `{"vhost":"leuwnjrc","name":"amq.default","properties":{"delivery_mode":2,"type":"microphone","headers":{}},"routing_key":"BusyLight","delivery_mode":"2","payload":"","payload_encoding":"string"}`
 
-![Tasker Task - HTTP Request Details](https://user-images.githubusercontent.com/278006/124673613-ca86a780-de7e-11eb-96c8-9746d76afa0b.png)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;![Tasker Task - HTTP Request Details](https://user-images.githubusercontent.com/278006/124713281-f7aa7880-dec5-11eb-8110-2eb428f4a8bc.png)
