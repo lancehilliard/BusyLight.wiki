@@ -1,1 +1,1 @@
-:page_with_curl: Please share any documentation improvement opportunities you see.
+:page_with_curl: Please open an Issue for any documentation improvement opportunity.
