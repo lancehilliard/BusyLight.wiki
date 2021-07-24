@@ -6,7 +6,7 @@ BusyLight supports Windows 10 1903 or greater.
   * Compare your version to the [Windows 10 version history](https://en.wikipedia.org/wiki/Windows_10_version_history).
 
 # Run
-Open the software using the BusyLight shortcut in your Start Menu. Then, look in your system tray, where you should see a square icon - it and your BlinkStick will light up when tracked activity is detected. You may right-click on this icon to Open or Quit the software.
+Open the software using the BusyLight shortcut in your Start Menu. Then, look in your system tray, where you should see a square icon - this icon and your BlinkStick will light up together when tracked activity is detected. You may right-click on this icon to Open or Quit the software.
 
 If you instead see an error, follow any instructions.
 
