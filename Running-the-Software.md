@@ -21,4 +21,4 @@ Illumination is synchronized between the systray icon and your BlinkStick.
 1. stop recording
 1. observe that illumination ceases within ~10 seconds
 
-[1] if you see "MessageQueueUrl not defined.", check your [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration)'s `BusyLight.MessageQueueUrl`
+[1] if you see "MessageQueueUrl not defined", check your [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration)'s `BusyLight.MessageQueueUrl`
