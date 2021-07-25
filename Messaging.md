@@ -9,6 +9,6 @@ You can get a free AMQP instance and AMQP URL from [cloudamqp.com](https://cloud
   * Any Region: select whichever you like
 * view the Details of the created instance
   * observe its AMQP URL
-    * sample:
+    * here's what it will look like (sample):
       * amqps://leuwnjrc:7r5MKuk2_IYsDLDQgUi8ZeVHOopflLPe<span></span>@canary.rmq.cloudamqp.com/leuwnjrc
-    * this is the `BusyLight.MessageQueueUrl` you'll want to specify in the [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration)
+    * this AMQP URL is the `BusyLight.MessageQueueUrl` you'll want to specify in the [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration)
