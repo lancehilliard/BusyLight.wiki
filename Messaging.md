@@ -1,4 +1,4 @@
-BusyLight uses [AMQP messaging](https://www.cloudamqp.com/blog/what-is-amqp-and-why-is-it-used-in-rabbitmq.html) to inter-communicate between devices. You must define this [configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration) before running the software.
+BusyLight uses [AMQP messaging](https://www.cloudamqp.com/blog/what-is-amqp-and-why-is-it-used-in-rabbitmq.html) to inter-communicate between devices. You must [configure your AMQP URL](https://github.com/lancehilliard/BusyLight/wiki/Configuration) before running the software.
 
 You can get a free AMQP instance from [cloudamqp.com](https://cloudamqp.com):
 
