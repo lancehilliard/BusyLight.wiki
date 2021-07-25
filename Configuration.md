@@ -1,4 +1,4 @@
-BusyLight needs some information from you before you run it. You specify this information in environment variables.
+BusyLight needs some information. You specify this information in environment variables.
 
 Set these values before [running the software](https://github.com/lancehilliard/BusyLight/wiki/Running-the-Software).
 
