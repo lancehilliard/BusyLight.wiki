@@ -12,11 +12,13 @@ If you instead see an error, follow any instructions.
 
 # Test
 Illumination is synchronized between the systray icon and your BlinkStick.
-1. open BusyLight
-1. observe the systray icon
+1. open BusyLight[1]
+1. observe the dark systray icon
 1. open [the Voice Recorder app](https://en.wikipedia.org/wiki/Windows_Voice_Recorder)
 1. observe no change in BusyLight
 1. start recording
 1. observe that both BusyLight's tray icon and your BlinkStick immediately illuminate
 1. stop recording
 1. observe that illumination ceases within ~10 seconds
+
+[1] if you see "MessageQueueUrl not defined.", check your [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration)'s `BusyLight.MessageQueueUrl`
