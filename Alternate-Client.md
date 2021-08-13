@@ -2,6 +2,8 @@ Perhaps you have a Windows machine where you cannot run BusyLight, but you never
 
 This PowerShell script runs (in the background) on the machine where you cannot run BusyLight and sends activity updates to the BusyLight instance you presumably _are_ running on the machine attached to your BlinkStick.
 
+Like BusyLight, this PowerShell script requires May 2019's Windows 10 1903 or greater.
+
 Notice the configuration required at the top of the script. See [Messaging](https://github.com/lancehilliard/BusyLight/wiki/Messaging) and [Configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration) for information that will help you set these values.
 
 ```powershell
