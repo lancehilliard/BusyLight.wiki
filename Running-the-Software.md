@@ -1,4 +1,4 @@
-Follow these steps to run the software.
+Follow these steps to run the software on one or more machines/devices.
 
 # Prerequisite
 BusyLight supports Windows 10 1903 (released May 2019) or greater. Make sure your machine is compatible before proceeding.
