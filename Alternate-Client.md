@@ -1,6 +1,6 @@
 Perhaps you have a Windows machine where you cannot run BusyLight, but you nevertheless want that machine's activity to inform illumination. In that case, and if you are able to run a PowerShell script, the following can help.
 
-This PowerShell script runs (in the background) on the machine where you cannot run BusyLight and sends activity updates to the BusyLight instance you presumably _are_ running on the machine attached to your BlinkStick.
+This PowerShell script runs (in the background) on the machine where you cannot run BusyLight and sends activity updates to the BusyLight instance you presumably _are_ running (on the machine attached to your BlinkStick).
 
 Like BusyLight, this PowerShell script requires May 2019's Windows 10 1903 or greater.
 
