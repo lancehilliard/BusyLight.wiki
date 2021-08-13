@@ -16,7 +16,7 @@ Set [the necessary configuration](https://github.com/lancehilliard/BusyLight/wik
 # Run
 Open the software using the BusyLight shortcut in your Start Menu. Then, look in your system tray (at the bottom of your screen, near the clock - sometimes called the Notification Area), where you should see a square icon - this icon and your BlinkStick will light up together when tracked activity is detected. You may right-click on BusyLight's system tray icon to Open or Quit the software, or to visit this repository's homepage.
 
-Install on any additional machines where you are working and where no BlinkStick is attached - activity on those machines will illuminate your BlinkStick. These additional machines will also require [the necessary configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration).
+Install the software on any additional machines where you are working and where no BlinkStick is attached - activity on those machines will illuminate your BlinkStick. These additional machines will also require [the necessary configuration](https://github.com/lancehilliard/BusyLight/wiki/Configuration).
 
 If you have one or more additional Windows machines on which you are both 1) working and 2) unable to install/run BusyLight, see [Alternate Client](https://github.com/lancehilliard/BusyLight/wiki/Alternate-Client).
 
