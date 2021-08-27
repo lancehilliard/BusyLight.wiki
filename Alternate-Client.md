@@ -14,7 +14,6 @@ $apiPassword = '5r5DKUk2_UYPDSDBgUi5ZeAHRopcllPe'
 $apiVhost = 'dluqnjic'
 $apiExchange = 'amq.default'
 $apiUrl = 'https://albatross.rmq.cloudamqp.com/api/exchanges/dluqnjic/amq.default/publish';
-$publishIntervalInSeconds = 4
 # end config
 
 # Append date-time to beginning of specified value, and return the result
