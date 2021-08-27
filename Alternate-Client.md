@@ -9,11 +9,12 @@ Notice the configuration required at the top of the script. See [Messaging](http
 ```powershell
 # begin config
 $logPath = "$HOME\logs\busylight";
-$apiUsername = 'leuwnjrc'
-$apiPassword = '7r5MKuk2_IYsDLDQgUi8ZeVHOopflLPe'
-$apiVhost = 'leuwnjrc'
+$apiUsername = 'dluqnjic'
+$apiPassword = '5r5DKUk2_UYPDSDBgUi5ZeAHRopcllPe'
+$apiVhost = 'dluqnjic'
 $apiExchange = 'amq.default'
-$apiUrl = 'https://canary.rmq.cloudamqp.com/api/exchanges/leuwnjrc/amq.default/publish';
+$apiUrl = 'https://albatross.rmq.cloudamqp.com/api/exchanges/dluqnjic/amq.default/publish';
+$publishIntervalInSeconds = 4
 # end config
 
 # Append date-time to beginning of specified value, and return the result
@@ -76,7 +77,17 @@ function Hide-Window {
     $null = $asyncwindow::ShowWindowAsync((Get-Process -PID $pid).MainWindowHandle, 0)
 }
 
+function Kill-Other-Instances {
+    $scriptFileName = [System.IO.Path]::GetFileName($MyInvocation.ScriptName)
+    $otherInstances = Get-WmiObject Win32_Process -Filter "Name='powershell.exe' AND CommandLine LIKE '%$scriptFileName%' AND NOT ProcessId=$PID"
+    foreach ($otherInstance in $otherInstances) {
+        " - Stopping other instance: "+$otherInstance.ProcessId
+        Stop-Process -Id $otherInstance.ProcessId
+    }
+}
+
 "Starting BusyLight..."
+Kill-Other-Instances
 New-Item -type Directory -Path $logPath -Force | Out-Null
 $logFilename = Join-Path -Path $logPath "busylight.log"
 Start-Sleep -s 1
