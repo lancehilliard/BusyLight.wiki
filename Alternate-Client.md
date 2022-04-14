@@ -48,7 +48,9 @@ function LogError([object]$value) {
 function Scan-And-Send {
     try {
         LogInfo "Scanning..."
-        $keys = Get-ChildItem -Path HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone -Recurse
+        $hklmKeys = Get-ChildItem -Path HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone -Recurse
+        $hkcuKeys = Get-ChildItem -Path HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone -Recurse
+        $keys = $hklmKeys + $hkcuKeys
         foreach ($key in $keys){
             $name = $key | Select-Object Name
             if (!$name.Name.EndsWith('NonPackaged')) {
