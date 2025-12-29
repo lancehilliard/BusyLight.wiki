@@ -47,7 +47,7 @@ function LogError([object]$value) {
 # Scan for microphone activity and publish detected activity to the API
 function Scan-And-Send {
     try {
-        LogInfo "Scanning..."
+        LogInfo "Scanning....."
         $hklmKeys = Get-ChildItem -Path HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone -Recurse
         $hkcuKeys = Get-ChildItem -Path HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\microphone -Recurse
         $keys = $hklmKeys + $hkcuKeys
@@ -55,13 +55,20 @@ function Scan-And-Send {
             $name = $key | Select-Object Name
             if (!$name.Name.EndsWith('NonPackaged')) {
                 $path = "Registry::$($name.Name)"
-                $lastUsedTimeStop = (Get-ItemProperty -Path $path -Name LastUsedTimeStop).LastUsedTimeStop
-                if ($lastUsedTimeStop -eq "0") {
-                    LogInfo "Sending..."
-                    $postParams = '{"vhost": "${$apiVhost}","name": "${$apiExchange}","properties": {"delivery_mode": 2,"type": "microphone","headers": {}},"routing_key": "BusyLight","delivery_mode": "2","payload": "","payload_encoding": "string"}'
-                    $response = Invoke-WebRequest -Headers @{"Authorization" = "Basic "+[System.Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($apiUsername+":"+$apiPassword ))} -Uri $apiUrl -Method POST -Body $postParams
-                    LogInfo "Sent."
-                    break
+                $pathExists = (Test-Path -LiteralPath $path) -eq $true
+                if ($pathExists) {
+                    $propertyExists = (Get-ItemProperty -Path $path).psobject.properties.Name -contains "LastUsedTimeStop"
+                    if ($propertyExists) {
+                        $lastUsedTimeStop = (Get-ItemProperty -Path $path -Name LastUsedTimeStop).LastUsedTimeStop
+                        if ($lastUsedTimeStop -eq "0") {
+                            "LastUsedTimeStop is $($lastUsedTimeStop) at $($path)"
+                            LogInfo "Sending... for $($path)"
+                            $postParams = '{"vhost": "${$apiVhost}","name": "${$apiExchange}","properties": {"delivery_mode": 2,"type": "microphone","headers": {}},"routing_key": "BusyLight","delivery_mode": "2","payload": "","payload_encoding": "string"}'
+                            $response = Invoke-WebRequest -UseBasicParsing -Headers @{"Authorization" = "Basic "+[System.Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($apiUsername+":"+$apiPassword ))} -Uri $apiUrl -Method POST -Body $postParams
+                            LogInfo "Sent."
+                            break
+                        }
+                    }
                 }
             }
         }
@@ -94,8 +101,8 @@ $logFilename = Join-Path -Path $logPath "busylight.log"
 Start-Sleep -s 1
 "Hiding window..."
 Start-Sleep -s 1
-
 Hide-Window # use Task Manager if/when you want to kill the process
+
 while($true) {
     Scan-And-Send
     Start-Sleep -s 4
